@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusiConnect - Sua Rede Social de Música</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-music"></i> MusiConnect
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><a href="#" onclick="showSection('home', this)"><i class="fas fa-home"></i> Início (Feed)</a></li>
+                    <li><a href="#" onclick="showSection('discover', this)"><i class="fas fa-compass"></i> Descobrir</a></li>
+                    <li><a href="#" onclick="showSection('playlists', this)"><i class="fas fa-list"></i> Playlists</a></li>
+                    <li><a href="#" onclick="showSection('profile', this)"><i class="fas fa-user"></i> Perfil</a></li>
+                </ul>
+            </nav>
+            <div class="following-artists">
+                <h3>Artistas Seguidos</h3>
+                <ul id="followed-artists-list">
+                    <!-- Dynamic content -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar músicas, artistas ou álbuns...">
+                </div>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="profile-pic">
+                    <span class="user-name">João Silva</span>
+                </div>
+            </header>
+
+            <!-- Search Results Area -->
+            <section id="search-results-section" class="content-section" style="display: none;">
+                <h2>Resultados da Busca</h2>
+                <div class="grid-container" id="search-results-container">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Home / Feed Section -->
+            <section id="home-section" class="content-section">
+                <h2>Feed de Notícias</h2>
+                <div class="feed-container" id="feed-container">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Discover Section -->
+            <section id="discover-section" class="content-section" style="display: none;">
+                <h2>Descobrir Novas Músicas</h2>
+                <div class="grid-container" id="discover-container">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Playlists Section -->
+            <section id="playlists-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Minhas Playlists</h2>
+                    <button class="btn-primary" onclick="createPlaylist()"><i class="fas fa-plus"></i> Criar Playlist</button>
+                </div>
+                <div class="grid-container" id="playlists-container">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="content-section" style="display: none;">
+                <div class="profile-header">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="large-profile-pic">
+                    <div class="profile-info">
+                        <h2>João Silva</h2>
+                        <p>Amante de música, rock clássico e jazz.</p>
+                        <div class="profile-stats">
+                            <span><strong>12</strong> Playlists</span>
+                            <span><strong>45</strong> Seguindo</span>
+                            <span><strong>128</strong> Seguidores</span>
+                        </div>
+                    </div>
+                </div>
+                <h3>Músicas Favoritas Recentes</h3>
+                <div class="grid-container" id="favorite-songs-container">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <div class="player-bar">
+        <div class="now-playing">
+            <img src="https://via.placeholder.com/50" alt="Album Art" id="player-album-art" class="album-art">
+            <div class="track-info">
+                <div class="track-name" id="player-track-name">Selecione uma música</div>
+                <div class="artist-name" id="player-artist-name">--</div>
+            </div>
+            <button class="btn-icon like-btn" onclick="toggleLike(this)"><i class="far fa-heart"></i></button>
+            <button class="btn-icon share-btn" onclick="shareSong()"><i class="fas fa-share-alt"></i></button>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="btn-icon"><i class="fas fa-step-backward"></i></button>
+                <button class="btn-icon play-pause-btn" id="main-play-btn" onclick="togglePlay()"><i class="fas fa-play-circle fa-2x"></i></button>
+                <button class="btn-icon"><i class="fas fa-step-forward"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time-current">0:00</span>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <span class="time-total">3:45</span>
+            </div>
+        </div>
+
+        <div class="volume-controls">
+            <i class="fas fa-volume-up"></i>
+            <div class="volume-bar">
+                <div class="volume" style="width: 70%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
